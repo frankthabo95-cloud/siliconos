@@ -127,9 +127,14 @@ def run_signoff(clock_period_ns=3.75, utilization=0.65):
                        if k in EDAState.model_fields}) \
         if hasattr(EDAState, "model_fields") else EDAState(**timing_state)
     cand.functional_pass = gate1["picorv32"]["functional_pass"]
-    gov = session.evaluate_candidate(cand, "pre-physical",
-                                     area_max_um2=area_budget,
-                                     power_max_mw=1000.0, drc_max=0)
+    from failure_log import FailureRollbackLog
+    gov = session.evaluate_candidate(
+        cand, "pre-physical", area_max_um2=area_budget,
+        power_max_mw=1000.0, drc_max=0,
+        failure_log=FailureRollbackLog(),
+        parameter_changed={"clock_period_ns": clock_period_ns,
+                           "utilization": utilization},
+        run_id="signoff")
     log_path = ROOT / "workspace/openroad_flow.log"
     rootcause = parse_critical_path(log_path.read_text(errors="replace")) \
         if log_path.exists() else {}
@@ -171,6 +176,18 @@ def run_signoff(clock_period_ns=3.75, utilization=0.65):
                       ("gate1_pass", "gate2_pass", "governance",
                        "comparison", "signoff_pass")}, indent=2, default=str))
     return result
+
+
+def run_triage_summary(execute_closed_loop=False):
+    """Sweep triage/cluster/closed-loop/commercial summary from the
+    executed stress sweep (stress_results.json). Explicit error if the
+    sweep has not run — never fabricated."""
+    if not (ROOT / "stress_results.json").exists():
+        return {"ok": False, "error_codes": ["STRESS_RESULTS_MISSING"],
+                "note": "run stress_suite.py first"}
+    import sweep_engine
+    return sweep_engine.build_all(
+        execute_closed_loop=execute_closed_loop)
 
 
 if __name__ == "__main__":

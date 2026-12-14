@@ -1,0 +1,177 @@
+{
+  "domain": "yosys synthesis + liberty STA-lite (not post-route)",
+  "seed": 42,
+  "n_samples_total": 40,
+  "n_samples_pass": 40,
+  "n_samples_failed": 0,
+  "held_out_n": 10,
+  "pool_n": 30,
+  "features": [
+    "1",
+    "period",
+    "period^2",
+    "ENABLE_MUL",
+    "ENABLE_FAST_MUL",
+    "ENABLE_DIV",
+    "COMPRESSED_ISA",
+    "BARREL_SHIFTER",
+    "ENABLE_IRQ",
+    "TWO_CYCLE_ALU",
+    "period x first-4 flags"
+  ],
+  "targets": [
+    "wns_ns_sta_lite",
+    "area_um2",
+    "cell_count"
+  ],
+  "by_train_size": {
+    "7": {
+      "n_train": 7,
+      "train_configs": [
+        "barrel",
+        "fast_mul_div",
+        "irq",
+        "mul_compressed_barrel",
+        "two_cycle_alu_cmp"
+      ],
+      "wns": {
+        "mae": 0.3509,
+        "r2": 0.6987,
+        "max_abs_err": 0.7641
+      },
+      "area": {
+        "mae": 1544.4419,
+        "r2": -1.4694,
+        "max_abs_err": 4137.69
+      },
+      "cells": {
+        "mae": 830.0649,
+        "r2": -0.9841,
+        "max_abs_err": 2113.7396
+      }
+    },
+    "15": {
+      "n_train": 15,
+      "train_configs": [
+        "barrel",
+        "fast_mul_div",
+        "irq",
+        "mul",
+        "mul_compressed_barrel",
+        "two_cycle_alu_cmp"
+      ],
+      "wns": {
+        "mae": 0.2278,
+        "r2": 0.7623,
+        "max_abs_err": 0.9083
+      },
+      "area": {
+        "mae": 466.8991,
+        "r2": 0.587,
+        "max_abs_err": 1772.7314
+      },
+      "cells": {
+        "mae": 187.4847,
+        "r2": 0.8081,
+        "max_abs_err": 711.2804
+      }
+    },
+    "30": {
+      "n_train": 30,
+      "train_configs": [
+        "barrel",
+        "base",
+        "compressed",
+        "fast_mul_div",
+        "irq",
+        "mul",
+        "mul_compressed_barrel",
+        "two_cycle_alu_cmp"
+      ],
+      "wns": {
+        "mae": 0.0152,
+        "r2": 0.9996,
+        "max_abs_err": 0.032
+      },
+      "area": {
+        "mae": 9.1285,
+        "r2": 0.9999,
+        "max_abs_err": 30.6605
+      },
+      "cells": {
+        "mae": 9.2647,
+        "r2": 0.9998,
+        "max_abs_err": 25.5893
+      }
+    }
+  },
+  "domain_shift_vs_openroad": {
+    "note": "surrogate trained on synthesis STA-lite WNS, scored against real OpenROAD post-route setup WNS (base config). Utilization is not a synthesis feature, so same-period points share a prediction \u2014 a known blind spot, reported not hidden.",
+    "points": [
+      {
+        "label": "p300_u065",
+        "period_ns": 3.0,
+        "utilization": 0.65,
+        "actual_post_route_wns_ns": 0.94
+      },
+      {
+        "label": "p250_u065",
+        "period_ns": 2.5,
+        "utilization": 0.65,
+        "actual_post_route_wns_ns": 0.44
+      },
+      {
+        "label": "p200_u065",
+        "period_ns": 2.0,
+        "utilization": 0.65,
+        "actual_post_route_wns_ns": -0.06
+      },
+      {
+        "label": "p300_u075",
+        "period_ns": 3.0,
+        "utilization": 0.75,
+        "actual_post_route_wns_ns": 0.95
+      }
+    ],
+    "by_n": {
+      "7": {
+        "mae": 0.5189,
+        "r2": -0.5502,
+        "max_abs_err": 0.5304,
+        "predicted_wns_ns": [
+          0.4196,
+          -0.0818,
+          -0.5632,
+          0.4196
+        ]
+      },
+      "15": {
+        "mae": 0.7205,
+        "r2": -1.9874,
+        "max_abs_err": 0.7284,
+        "predicted_wns_ns": [
+          0.2216,
+          -0.2795,
+          -0.7757,
+          0.2216
+        ]
+      },
+      "30": {
+        "mae": 1.1405,
+        "r2": -6.4855,
+        "max_abs_err": 1.1499,
+        "predicted_wns_ns": [
+          -0.1999,
+          -0.6971,
+          -1.1949,
+          -0.1999
+        ]
+      }
+    }
+  },
+  "weak_spots": [
+    "WNS target is STA-lite (period - avg-delay critical path), so period enters near-linearly by construction; low WNS MAE in-domain does not imply post-route accuracy.",
+    "Utilization/congestion are not synthesis features; the surrogate cannot distinguish same-period stress points.",
+    "Ridge on <=30 samples with 15 features is still small-n; R2 can be unstable across seeds."
+  ]
+}

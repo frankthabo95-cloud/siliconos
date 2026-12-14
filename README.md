@@ -77,6 +77,78 @@ loop are the same physical runs read two ways; exact numbers in
 Unavailable tools always return explicit `UNAVAILABLE`/`FAIL` +
 `error_codes` + stderr tail — never a simulated PASS or fake GDS.
 
+## Stress suite, triage & closed loop (executed runs only)
+
+Real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on the
+reused Yosys PicoRV32+Nangate45 netlist; only clock constraint +
+floorplan utilization varied. Reference signoff point: 3.75ns u0.65,
+setup WNS +1.66ns, hold +0.01ns, DRC 0, 6.79mW.
+
+![Stress slack](stress_slack.png)
+
+| label | period ns | util | setup WNS | hold WNS | DRC | power mW | runtime s |
+|---|---|---|---|---|---|---|---|
+| p300_u065 | 3.0 | 0.65 | 0.94 | 0.03 | 0 | 8.18 | 622.7 |
+| p250_u065 | 2.5 | 0.65 | 0.44 | 0.03 | 0 | 9.74 | 620.5 |
+| p200_u065 | 2.0 | 0.65 | -0.06 | 0.03 | 0 | 12.1 | 619.9 |
+| p300_u085 | 3.0 | 0.85 | None | None | None | None | 1283.4 |
+| p250_u085 | 2.5 | 0.85 | None | None | None | None | 1154.4 |
+| p375_u090 | 3.75 | 0.9 | None | None | None | None | 6.2 |
+| p300_u075 | 3.0 | 0.75 | 0.95 | 0.03 | 0 | 8.2 | 617.6 |
+
+Honest failures: 2.0ns fails setup (-0.06ns, implied critical path
+~2.06ns) and exceeds the 1.5x power governance bound (12.1mW).
+u0.85 points were operator-terminated after 1154-1283s (congestion
+route-runtime blowup vs ~620s at u0.65) and u0.90 was terminated at
+start to bound wall time — classified TOOL_ERROR, no metrics claimed
+for them. Best passing candidate: 2.5ns u0.65 (WNS +0.44, DRC 0,
+9.74mW). Hold margin is thin everywhere (+0.03ns).
+
+Every point is governance-evaluated into the structured failure &
+rollback log (`failure_rollback_log.json`/`.jsonl`): parameter changed,
+exact metrics moved vs reference, deterministic rollback reason.
+Unmeasured/terminated runs are rejected, never accepted.
+`sweep_engine.py` auto-classifies PASS/TIMING_FAIL/DRC_FAIL/
+POWER_OR_AREA_REGRESS/TOOL_ERROR, triages failing stage + likely
+cause, clusters failures, and runs closed-loop adjustment: the 2.0ns
+TIMING_FAIL proposes 2.35ns (deficit + margin), checked against the
+already-executed 2.5ns PASS point (reused, 0 extra route runs),
+decision keep_adjustment; TOOL_ERROR points roll back with no auto
+adjustment. Audit trail: `closed_loop_audit.json`/`.md`; commercial
+summary: `triage_summary.csv`/`.json`/`.md` (savings method stated
+there, executed runtimes only).
+
+## Surrogate sample-size experiment (n=7/15/30)
+
+40 real Yosys synthesis samples (8 PicoRV32 RTL parameter configs x 5
+abc delay targets, all 40 PASS), ridge surrogate, fixed held-out set
+(n=10, seed 42). Targets are synthesis STA-lite WNS/area — labelled
+domain, not post-route.
+
+![Surrogate scaling](surrogate_scaling.png)
+
+| train n | WNS MAE ns | WNS R2 | area MAE um2 | area R2 | WNS MAE vs OpenROAD post-route | R2 vs post-route |
+|---|---|---|---|---|---|---|
+| 7 | 0.3509 | 0.6987 | 1544.4419 | -1.4694 | 0.5189 | -0.5502 |
+| 15 | 0.2278 | 0.7623 | 466.8991 | 0.587 | 0.7205 | -1.9874 |
+| 30 | 0.0152 | 0.9996 | 9.1285 | 0.9999 | 1.1405 | -6.4855 |
+
+Weak spot, reported not hidden: in-domain error collapses by n=30,
+but domain-shift error vs real post-route WNS *grows* with n
+(0.52 -> 1.14ns MAE) — the surrogate overfits the STA-lite offset
+while OpenROAD repair/CTS improves real slack by ~1.1ns. Utilization
+is not a synthesis feature, so same-period stress points share a
+prediction. Use the surrogate for synthesis-domain prescreening only
+until it is trained on post-route samples.
+
+Reproduce the new layers:
+
+```bash
+python3 stress_suite.py --stress-only   # 6-point sweep (long; u0.85 slow)
+python3 stress_suite.py --surrogate-only
+python3 sweep_engine.py                 # triage/cluster/closed-loop/summary
+```
+
 ## Publish
 
 ```bash

@@ -1,0 +1,8 @@
+label,period_ns,utilization,classification,setup_wns_ns,hold_wns_ns,drc_violations,power_mw,area_um2,wirelength_um,runtime_s
+p300_u065,3.0,0.65,PASS,0.94,0.03,0,8.18,17777.0,142700.0,622.7
+p250_u065,2.5,0.65,PASS,0.44,0.03,0,9.74,17777.0,142700.0,620.5
+p200_u065,2.0,0.65,TIMING_FAIL,-0.06,0.03,0,12.1,17777.0,142700.0,619.9
+p300_u085,3.0,0.85,TOOL_ERROR,,,,,,,1283.4
+p250_u085,2.5,0.85,TOOL_ERROR,,,,,,,1154.4
+p375_u090,3.75,0.9,TOOL_ERROR,,,,,,,6.2
+p300_u075,3.0,0.75,PASS,0.95,0.03,0,8.2,17813.0,150105.0,617.6

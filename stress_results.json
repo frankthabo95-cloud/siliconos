@@ -1,0 +1,585 @@
+{
+  "design": "picorv32",
+  "pdk": "nangate45",
+  "reference": {
+    "clock_period_ns": 3.75,
+    "utilization": 0.65,
+    "setup_wns_ns": 1.66,
+    "hold_wns_ns": 0.01,
+    "drc_violations": 0,
+    "total_power_mw": 6.79,
+    "chip_area_um2": 17777.0,
+    "cell_count": 9183,
+    "functional_pass": true,
+    "source": "signoff_results.json (real prior OpenROAD run)"
+  },
+  "governance_limits": {
+    "drc_max": 0,
+    "power_max_mw": 10.185,
+    "area_max_um2": 23110.1
+  },
+  "points": [
+    {
+      "label": "p300_u065",
+      "clock_period_ns": 3.0,
+      "utilization": 0.65,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p300_u065",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 622.7,
+      "openroad_returncode": 0,
+      "raw_log_bytes": 59466,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -16.13,
+          "setup_tns_ns": -899.85,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 39.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17301.0,
+          "utilization_pct": 41.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": 0.94,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 8.18
+        },
+        "route": {
+          "setup_wns_ns": 0.94,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 8.18
+        },
+        "timing": {
+          "setup_wns_ns": 0.94,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 8.18
+        }
+      },
+      "hold_wns_ns": 0.03,
+      "placement_overflow_final": 0.098646,
+      "wirelength_um": 142700.0,
+      "via_count": 78818,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        8
+      ],
+      "drc_violations": 0,
+      "def_written": true,
+      "setup_wns_ns": 0.94,
+      "setup_tns_ns": 0.0,
+      "total_power_mw": 8.18,
+      "chip_area_um2": 17777.0,
+      "utilization_pct": 42.0,
+      "functional_pass": true,
+      "status": "PASS",
+      "governance": {
+        "accepted": true,
+        "violations": []
+      },
+      "detailed_route_first_violations": 0,
+      "detailed_route_max_violations": 5145
+    },
+    {
+      "label": "p250_u065",
+      "clock_period_ns": 2.5,
+      "utilization": 0.65,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p250_u065",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 620.5,
+      "openroad_returncode": 0,
+      "raw_log_bytes": 59464,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -16.63,
+          "setup_tns_ns": -934.35,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 39.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": 0.41,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17301.0,
+          "utilization_pct": 41.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": 0.41,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": 0.44,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 9.74
+        },
+        "route": {
+          "setup_wns_ns": 0.44,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 9.74
+        },
+        "timing": {
+          "setup_wns_ns": 0.44,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 9.74
+        }
+      },
+      "hold_wns_ns": 0.03,
+      "placement_overflow_final": 0.098646,
+      "wirelength_um": 142700.0,
+      "via_count": 78818,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        8
+      ],
+      "drc_violations": 0,
+      "def_written": true,
+      "setup_wns_ns": 0.44,
+      "setup_tns_ns": 0.0,
+      "total_power_mw": 9.74,
+      "chip_area_um2": 17777.0,
+      "utilization_pct": 42.0,
+      "functional_pass": true,
+      "status": "PASS",
+      "governance": {
+        "accepted": true,
+        "violations": []
+      },
+      "detailed_route_first_violations": 0,
+      "detailed_route_max_violations": 5145
+    },
+    {
+      "label": "p200_u065",
+      "clock_period_ns": 2.0,
+      "utilization": 0.65,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p200_u065",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 619.9,
+      "openroad_returncode": 0,
+      "raw_log_bytes": 59498,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -17.13,
+          "setup_tns_ns": -969.28,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 39.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": -0.09,
+          "setup_tns_ns": -0.14,
+          "design_area_um2": 17301.0,
+          "utilization_pct": 41.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": -0.09,
+          "setup_tns_ns": -0.14,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": -0.06,
+          "setup_tns_ns": -0.06,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 12.1
+        },
+        "route": {
+          "setup_wns_ns": -0.06,
+          "setup_tns_ns": -0.06,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 12.1
+        },
+        "timing": {
+          "setup_wns_ns": -0.06,
+          "setup_tns_ns": -0.06,
+          "design_area_um2": 17777.0,
+          "utilization_pct": 42.0,
+          "power_mw": 12.1
+        }
+      },
+      "hold_wns_ns": 0.03,
+      "placement_overflow_final": 0.098646,
+      "wirelength_um": 142700.0,
+      "via_count": 78818,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        8
+      ],
+      "drc_violations": 0,
+      "def_written": true,
+      "setup_wns_ns": -0.06,
+      "setup_tns_ns": -0.06,
+      "total_power_mw": 12.1,
+      "chip_area_um2": 17777.0,
+      "utilization_pct": 42.0,
+      "functional_pass": true,
+      "status": "FAIL",
+      "governance": {
+        "accepted": false,
+        "violations": [
+          "SETUP_TIMING_VIOLATION",
+          "POWER_BOUND_VIOLATED"
+        ]
+      },
+      "detailed_route_first_violations": 0,
+      "detailed_route_max_violations": 5145
+    },
+    {
+      "label": "p300_u085",
+      "clock_period_ns": 3.0,
+      "utilization": 0.85,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p300_u085",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 1283.4,
+      "openroad_returncode": -15,
+      "raw_log_bytes": 31972,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -16.13,
+          "setup_tns_ns": -899.85,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 51.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17314.0,
+          "utilization_pct": 53.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17790.0,
+          "utilization_pct": 55.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": 0.85,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17790.0,
+          "utilization_pct": 55.0,
+          "power_mw": 8.35
+        }
+      },
+      "hold_wns_ns": null,
+      "placement_overflow_final": 0.099982,
+      "global_route_max_violations": 14029,
+      "wirelength_um": 245275.0,
+      "via_count": 101627,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        7
+      ],
+      "drc_violations": null,
+      "def_written": false,
+      "setup_wns_ns": null,
+      "setup_tns_ns": null,
+      "total_power_mw": null,
+      "chip_area_um2": null,
+      "utilization_pct": null,
+      "functional_pass": true,
+      "status": "FAIL",
+      "error_codes": [
+        "OPERATOR_TERMINATED_RUNTIME_BOUND"
+      ],
+      "log_tail": "29 violations.\n    elapsed time = 00:00:43, memory = 1020.59 (MB).\n    Completing 20% with 14029 violations.\n    elapsed time = 00:01:45, memory = 1020.59 (MB).\n    Completing 30% with 11649 violations.\n    elapsed time = 00:01:56, memory = 1020.64 (MB).\n    Completing 40% with 11649 violations.\n    elapsed time = 00:03:09, memory = 1020.64 (MB).\n    Completing 50% with 11649 violations.\n    elapsed time = 00:03:38, memory = 1020.64 (MB).\n    Completing 60% with 8945 violations.\n    elapsed time = 00:04:47, memory = 1020.64 (MB).\n    Completing 70% with 8945 violations.\n    elapsed time = 00:05:49, memory = 1019.45 (MB).\n    Completing 80% with 6329 violations.\n    elapsed time = 00:06:16, memory = 1019.16 (MB).\n    Completing 90% with 6329 violations.\n    elapsed time = 00:07:30, memory = 1018.79 (MB).\n    Completing 100% with 4428 violations.\n    elapsed time = 00:08:07, memory = 1019.42 (MB).\n[INFO DRT-0199]   Number of violations = 4428.\n[INFO DRT-0267] cpu time = 00:05:57, elapsed time = 00:08:08, memory = 1019.78 (MB), peak = 1020.29 (MB)\nTotal wire length = 245275 um.\nTotal wire length on LAYER metal1 = 0 um.\nTotal wire length on LAYER metal2 = 37847 um.\nTotal wire length on LAYER metal3 = 78962 um.\nTotal wire length on LAYER metal4 = 31702 um.\nTotal wire length on LAYER metal5 = 38027 um.\nTotal wire length on LAYER metal6 = 27330 um.\nTotal wire length on LAYER metal7 = 12220 um.\nTotal wire length on LAYER metal8 = 9164 um.\nTotal wire length on LAYER metal9 = 6171 um.\nTotal wire length on LAYER metal10 = 3848 um.\nTotal number of vias = 101627.\nUp-via summary (total 101627):.\n\n-------------------------\n FR_MASTERSLICE         0\n         metal1     33990\n         metal2     38013\n         metal3     12747\n         metal4      7025\n         metal5      5646\n         metal6      1998\n         metal7      1285\n         metal8       630\n         metal9       293\n-------------------------\n                   101627\n\n\n[INFO DRT-0195] Start 2nd optimization iteration.\n",
+      "governance": {
+        "accepted": false,
+        "violations": [
+          "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+        ]
+      },
+      "operator_note": "terminated by operator after 1283s (>2x u0.65 runtime) to bound wall time; congestion-driven route blowup, no metrics claimed"
+    },
+    {
+      "label": "p250_u085",
+      "clock_period_ns": 2.5,
+      "utilization": 0.85,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p250_u085",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 1154.4,
+      "openroad_returncode": -15,
+      "raw_log_bytes": 32063,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -16.63,
+          "setup_tns_ns": -934.35,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 51.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": 0.41,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17314.0,
+          "utilization_pct": 53.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": 0.41,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17790.0,
+          "utilization_pct": 55.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": 0.35,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17790.0,
+          "utilization_pct": 55.0,
+          "power_mw": 9.950000000000001
+        }
+      },
+      "hold_wns_ns": null,
+      "placement_overflow_final": 0.099982,
+      "global_route_max_violations": 14029,
+      "wirelength_um": 245275.0,
+      "via_count": 101627,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        7
+      ],
+      "drc_violations": null,
+      "def_written": false,
+      "setup_wns_ns": null,
+      "setup_tns_ns": null,
+      "total_power_mw": null,
+      "chip_area_um2": null,
+      "utilization_pct": null,
+      "functional_pass": true,
+      "status": "FAIL",
+      "error_codes": [
+        "OPERATOR_TERMINATED_RUNTIME_BOUND"
+      ],
+      "log_tail": "029 violations.\n    elapsed time = 00:01:16, memory = 1021.13 (MB).\n    Completing 30% with 11649 violations.\n    elapsed time = 00:01:24, memory = 1021.13 (MB).\n    Completing 40% with 11649 violations.\n    elapsed time = 00:02:16, memory = 1021.13 (MB).\n    Completing 50% with 11649 violations.\n    elapsed time = 00:02:38, memory = 1021.13 (MB).\n    Completing 60% with 8945 violations.\n    elapsed time = 00:03:27, memory = 1021.13 (MB).\n    Completing 70% with 8945 violations.\n    elapsed time = 00:04:11, memory = 1021.13 (MB).\n    Completing 80% with 6329 violations.\n    elapsed time = 00:04:30, memory = 1021.13 (MB).\n    Completing 90% with 6329 violations.\n    elapsed time = 00:05:23, memory = 1021.13 (MB).\n    Completing 100% with 4428 violations.\n    elapsed time = 00:05:49, memory = 1021.13 (MB).\n[INFO DRT-0199]   Number of violations = 4428.\n[INFO DRT-0267] cpu time = 00:05:50, elapsed time = 00:05:50, memory = 1021.13 (MB), peak = 1020.73 (MB)\nTotal wire length = 245275 um.\nTotal wire length on LAYER metal1 = 0 um.\nTotal wire length on LAYER metal2 = 37847 um.\nTotal wire length on LAYER metal3 = 78962 um.\nTotal wire length on LAYER metal4 = 31702 um.\nTotal wire length on LAYER metal5 = 38027 um.\nTotal wire length on LAYER metal6 = 27330 um.\nTotal wire length on LAYER metal7 = 12220 um.\nTotal wire length on LAYER metal8 = 9164 um.\nTotal wire length on LAYER metal9 = 6171 um.\nTotal wire length on LAYER metal10 = 3848 um.\nTotal number of vias = 101627.\nUp-via summary (total 101627):.\n\n-------------------------\n FR_MASTERSLICE         0\n         metal1     33990\n         metal2     38013\n         metal3     12747\n         metal4      7025\n         metal5      5646\n         metal6      1998\n         metal7      1285\n         metal8       630\n         metal9       293\n-------------------------\n                   101627\n\n\n[INFO DRT-0195] Start 2nd optimization iteration.\n    Completing 10% with 4428 violations.\n    elapsed time = 00:00:35, memory = 1021.20 (MB).\n",
+      "governance": {
+        "accepted": false,
+        "violations": [
+          "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+        ]
+      },
+      "operator_note": "terminated by operator after 1154s to bound wall time; no metrics claimed"
+    },
+    {
+      "label": "p375_u090",
+      "clock_period_ns": 3.75,
+      "utilization": 0.9,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p375_u090",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 6.2,
+      "openroad_returncode": -15,
+      "raw_log_bytes": 5009,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -15.38,
+          "setup_tns_ns": -848.1,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 54.0,
+          "power_mw": null
+        }
+      },
+      "hold_wns_ns": null,
+      "placement_overflow_final": null,
+      "global_route_max_violations": null,
+      "wirelength_um": null,
+      "via_count": null,
+      "slew_violations_reported": [],
+      "cap_violations_reported": [],
+      "drc_violations": null,
+      "def_written": false,
+      "setup_wns_ns": null,
+      "setup_tns_ns": null,
+      "total_power_mw": null,
+      "chip_area_um2": null,
+      "utilization_pct": null,
+      "functional_pass": true,
+      "status": "FAIL",
+      "error_codes": [
+        "OPERATOR_TERMINATED_RUNTIME_BOUND"
+      ],
+      "log_tail": "NFO GPL-0025] IdealBinArea: 7520575\n[INFO GPL-0026] IdealBinCnt: 16227\n[INFO GPL-0027] TotalBinArea: 122040800000\n[INFO GPL-0028] BinCnt: 64 64\n[INFO GPL-0029] BinSize: 5493 5425\n[INFO GPL-0030] NumBins: 4096\n[NesterovSolve] Iter: 1 overflow: 0.986556 HPWL: 49977876\n[NesterovSolve] Iter: 10 overflow: 0.967187 HPWL: 66463107\n[NesterovSolve] Iter: 20 overflow: 0.958568 HPWL: 74912731\n[NesterovSolve] Iter: 30 overflow: 0.954447 HPWL: 79139723\n[NesterovSolve] Iter: 40 overflow: 0.9533 HPWL: 79478438\n[NesterovSolve] Iter: 50 overflow: 0.953127 HPWL: 78449063\n[NesterovSolve] Iter: 60 overflow: 0.954177 HPWL: 77132462\n[NesterovSolve] Iter: 70 overflow: 0.954557 HPWL: 75822295\n[NesterovSolve] Iter: 80 overflow: 0.953947 HPWL: 74479899\n[NesterovSolve] Iter: 90 overflow: 0.953286 HPWL: 73184416\n[NesterovSolve] Iter: 100 overflow: 0.953852 HPWL: 72314086\n[NesterovSolve] Iter: 110 overflow: 0.953973 HPWL: 71878365\n[NesterovSolve] Iter: 120 overflow: 0.953619 HPWL: 71838053\n[NesterovSolve] Iter: 130 overflow: 0.953453 HPWL: 72020145\n[NesterovSolve] Iter: 140 overflow: 0.953172 HPWL: 72346734\n[NesterovSolve] Iter: 150 overflow: 0.952652 HPWL: 72725022\n[NesterovSolve] Iter: 160 overflow: 0.952312 HPWL: 73139436\n[NesterovSolve] Iter: 170 overflow: 0.951621 HPWL: 73677502\n[NesterovSolve] Iter: 180 overflow: 0.950178 HPWL: 74666906\n[NesterovSolve] Iter: 190 overflow: 0.945929 HPWL: 76972654\n[NesterovSolve] Iter: 200 overflow: 0.934758 HPWL: 80700916\n[NesterovSolve] Iter: 210 overflow: 0.919414 HPWL: 84832587\n[NesterovSolve] Iter: 220 overflow: 0.906393 HPWL: 88793070\n[NesterovSolve] Iter: 230 overflow: 0.888391 HPWL: 93031450\n[NesterovSolve] Iter: 240 overflow: 0.860709 HPWL: 98141260\n[NesterovSolve] Iter: 250 overflow: 0.824444 HPWL: 104138676\n[NesterovSolve] Iter: 260 overflow: 0.787863 HPWL: 110192888\n[NesterovSolve] Iter: 270 overflow: 0.74972 HPWL: 115861877\n[NesterovSolve] Iter: 280 overflow: 0.707262 HPWL: 121841805\n[NesterovSolve] Iter: 290 overflow: 0.666472 HPWL: 126216296\n",
+      "governance": {
+        "accepted": false,
+        "violations": [
+          "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+        ]
+      },
+      "operator_note": "terminated by operator at start to let p250_u085 run alone; not executed to completion, no metrics claimed"
+    },
+    {
+      "label": "p300_u075",
+      "clock_period_ns": 3.0,
+      "utilization": 0.75,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/stress/p300_u075",
+      "method": "real OpenROAD floorplan/place/CTS/global+detailed route/STA/DRC on reused Yosys netlist; only clock constraint + floorplan utilization varied",
+      "runtime_s": 617.6,
+      "openroad_returncode": 0,
+      "raw_log_bytes": 54860,
+      "stages": {
+        "floorplan": {
+          "setup_wns_ns": -16.13,
+          "setup_tns_ns": -899.85,
+          "design_area_um2": 16402.0,
+          "utilization_pct": 44.0,
+          "power_mw": null
+        },
+        "place": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17337.0,
+          "utilization_pct": 47.0,
+          "power_mw": null
+        },
+        "cts": {
+          "setup_wns_ns": 0.91,
+          "setup_tns_ns": -0.0,
+          "design_area_um2": 17813.0,
+          "utilization_pct": 48.0,
+          "power_mw": null
+        },
+        "global_route": {
+          "setup_wns_ns": 0.95,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17813.0,
+          "utilization_pct": 48.0,
+          "power_mw": 8.200000000000001
+        },
+        "route": {
+          "setup_wns_ns": 0.95,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17813.0,
+          "utilization_pct": 48.0,
+          "power_mw": 8.200000000000001
+        },
+        "timing": {
+          "setup_wns_ns": 0.95,
+          "setup_tns_ns": 0.0,
+          "design_area_um2": 17813.0,
+          "utilization_pct": 48.0,
+          "power_mw": 8.200000000000001
+        }
+      },
+      "hold_wns_ns": 0.03,
+      "placement_overflow_final": 0.099989,
+      "detailed_route_first_violations": 0,
+      "detailed_route_max_violations": 6239,
+      "wirelength_um": 150105.0,
+      "via_count": 83498,
+      "slew_violations_reported": [
+        1791
+      ],
+      "cap_violations_reported": [
+        19,
+        9
+      ],
+      "drc_violations": 0,
+      "def_written": true,
+      "setup_wns_ns": 0.95,
+      "setup_tns_ns": 0.0,
+      "total_power_mw": 8.200000000000001,
+      "power_mw": 8.200000000000001,
+      "chip_area_um2": 17813.0,
+      "utilization_pct": 48.0,
+      "functional_pass": true,
+      "status": "PASS",
+      "governance": {
+        "accepted": true,
+        "violations": []
+      }
+    }
+  ],
+  "governance": [
+    {
+      "label": "p300_u065",
+      "accepted": true,
+      "violations": []
+    },
+    {
+      "label": "p250_u065",
+      "accepted": true,
+      "violations": []
+    },
+    {
+      "label": "p200_u065",
+      "accepted": false,
+      "violations": [
+        "SETUP_TIMING_VIOLATION",
+        "POWER_BOUND_VIOLATED"
+      ]
+    },
+    {
+      "label": "p300_u085",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ]
+    },
+    {
+      "label": "p250_u085",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ]
+    },
+    {
+      "label": "p375_u090",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ]
+    },
+    {
+      "label": "p300_u075",
+      "accepted": true,
+      "violations": []
+    }
+  ],
+  "wall_time_s": 2394.9,
+  "note": "Only executed runs reported. Netlist reused from 3.75ns synthesis; clock/utilization varied in OpenROAD."
+}

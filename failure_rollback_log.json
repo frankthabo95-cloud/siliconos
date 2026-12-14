@@ -1,0 +1,1460 @@
+{
+  "generated_utc": "2026-12-14T20:15:15.068637+00:00",
+  "record_count": 11,
+  "accepted_count": 4,
+  "rejected_count": 7,
+  "rollback_triggered_count": 7,
+  "violation_counts": {
+    "SETUP_TIMING_VIOLATION": 1,
+    "POWER_BOUND_VIOLATED": 1,
+    "UNMEASURED_METRICS_TOOL_OR_TIMEOUT": 6
+  },
+  "records": [
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.946371+00:00",
+      "run_id": "stress-p300_u065",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 3.0
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.65
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": true,
+      "violations": [],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.94,
+          "delta": -0.72,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 8.18,
+          "delta": 1.39,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.94,
+          "delta": -0.72,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 8.18,
+          "delta": 1.39,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17777.0,
+          "delta": 0.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [],
+      "rollback": {
+        "triggered": false,
+        "executed": false,
+        "to_checkpoint": null,
+        "reason": "no governance rule violated; candidate accepted, rollback not triggered"
+      },
+      "extra": {
+        "operator_note": null,
+        "runtime_s": 622.7,
+        "error_codes": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.947263+00:00",
+      "run_id": "stress-p250_u065",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 2.5
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.65
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": true,
+      "violations": [],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.44,
+          "delta": -1.22,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 9.74,
+          "delta": 2.95,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.44,
+          "delta": -1.22,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 9.74,
+          "delta": 2.95,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17777.0,
+          "delta": 0.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [],
+      "rollback": {
+        "triggered": false,
+        "executed": false,
+        "to_checkpoint": null,
+        "reason": "no governance rule violated; candidate accepted, rollback not triggered"
+      },
+      "extra": {
+        "operator_note": null,
+        "runtime_s": 620.5,
+        "error_codes": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.948108+00:00",
+      "run_id": "stress-p200_u065",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 2.0
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.65
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "SETUP_TIMING_VIOLATION",
+        "POWER_BOUND_VIOLATED"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": -0.06,
+          "delta": -1.72,
+          "threshold": ">= 0",
+          "violated": true,
+          "violation_code": "SETUP_TIMING_VIOLATION"
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 12.1,
+          "delta": 5.31,
+          "threshold": "<= 10.185",
+          "violated": true,
+          "violation_code": "POWER_BOUND_VIOLATED"
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": -0.06,
+          "delta": -1.72,
+          "threshold": ">= 0",
+          "violated": true,
+          "violation_code": "SETUP_TIMING_VIOLATION"
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 12.1,
+          "delta": 5.31,
+          "threshold": "<= 10.185",
+          "violated": true,
+          "violation_code": "POWER_BOUND_VIOLATED"
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17777.0,
+          "delta": 0.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [],
+      "rollback": {
+        "triggered": true,
+        "executed": false,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by SETUP_TIMING_VIOLATION, POWER_BOUND_VIOLATED; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "operator_note": null,
+        "runtime_s": 619.9,
+        "error_codes": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.952732+00:00",
+      "run_id": "stress-p300_u085",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 3.0
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.85
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": false,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "operator_note": "terminated by operator after 1283s (>2x u0.65 runtime) to bound wall time; congestion-driven route blowup, no metrics claimed",
+        "runtime_s": 1283.4,
+        "error_codes": [
+          "OPERATOR_TERMINATED_RUNTIME_BOUND"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.956833+00:00",
+      "run_id": "stress-p250_u085",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 2.5
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.85
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": false,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "operator_note": "terminated by operator after 1154s to bound wall time; no metrics claimed",
+        "runtime_s": 1154.4,
+        "error_codes": [
+          "OPERATOR_TERMINATED_RUNTIME_BOUND"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.961043+00:00",
+      "run_id": "stress-p375_u090",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 3.75
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.9
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": false,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "operator_note": "terminated by operator at start to let p250_u085 run alone; not executed to completion, no metrics claimed",
+        "runtime_s": 6.2,
+        "error_codes": [
+          "OPERATOR_TERMINATED_RUNTIME_BOUND"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:14.965068+00:00",
+      "run_id": "stress-p300_u075",
+      "action": "stress_point_evaluation",
+      "parameter_changed": {
+        "clock_period_ns": {
+          "from": 3.75,
+          "to": 3.0
+        },
+        "utilization": {
+          "from": 0.65,
+          "to": 0.75
+        }
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": true,
+      "violations": [],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.95,
+          "delta": -0.71,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 8.200000000000001,
+          "delta": 1.41,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17813.0,
+          "delta": 36.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.95,
+          "delta": -0.71,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 8.200000000000001,
+          "delta": 1.41,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17813.0,
+          "delta": 36.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [],
+      "rollback": {
+        "triggered": false,
+        "executed": false,
+        "to_checkpoint": null,
+        "reason": "no governance rule violated; candidate accepted, rollback not triggered"
+      },
+      "extra": {
+        "operator_note": null,
+        "runtime_s": 617.6,
+        "error_codes": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:15.055574+00:00",
+      "run_id": "closed-loop-p200_u065",
+      "action": "closed_loop_adjustment",
+      "parameter_changed": {
+        "proposal": {
+          "action": "relax_clock_period",
+          "from": {
+            "clock_period_ns": 2.0,
+            "utilization": 0.65
+          },
+          "to": {
+            "clock_period_ns": 2.35,
+            "utilization": 0.65
+          },
+          "rationale": "setup deficit 0.06ns + 0.25ns margin, rounded up to 0.05ns grid"
+        },
+        "decision": "keep_adjustment"
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": true,
+      "violations": [],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.44,
+          "delta": -1.22,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 9.74,
+          "delta": 2.95,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": 0.44,
+          "delta": -1.22,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": 0.03,
+          "delta": 0.02,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": 9.74,
+          "delta": 2.95,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": 17777.0,
+          "delta": 0.0,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [],
+      "rollback": {
+        "triggered": false,
+        "executed": false,
+        "to_checkpoint": null,
+        "reason": "no governance rule violated; candidate accepted, rollback not triggered"
+      },
+      "extra": {
+        "decision_reason": "check point p250_u065 (reused_executed_sweep_point) passes all gates",
+        "check_source": "reused_executed_sweep_point"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:15.057829+00:00",
+      "run_id": "closed-loop-p300_u085",
+      "action": "closed_loop_adjustment",
+      "parameter_changed": {
+        "proposal": {
+          "action": "no_auto_adjustment",
+          "from": {
+            "clock_period_ns": 3.0,
+            "utilization": 0.85
+          },
+          "to": null,
+          "rationale": "tool error is not a design signal; fix tool/flow first, then re-run same point"
+        },
+        "decision": "rollback"
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": true,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "decision_reason": "no passing check available",
+        "check_source": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:15.063815+00:00",
+      "run_id": "closed-loop-p250_u085",
+      "action": "closed_loop_adjustment",
+      "parameter_changed": {
+        "proposal": {
+          "action": "no_auto_adjustment",
+          "from": {
+            "clock_period_ns": 2.5,
+            "utilization": 0.85
+          },
+          "to": null,
+          "rationale": "tool error is not a design signal; fix tool/flow first, then re-run same point"
+        },
+        "decision": "rollback"
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": true,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "decision_reason": "no passing check available",
+        "check_source": null
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-14T20:15:15.068146+00:00",
+      "run_id": "closed-loop-p375_u090",
+      "action": "closed_loop_adjustment",
+      "parameter_changed": {
+        "proposal": {
+          "action": "no_auto_adjustment",
+          "from": {
+            "clock_period_ns": 3.75,
+            "utilization": 0.9
+          },
+          "to": null,
+          "rationale": "tool error is not a design signal; fix tool/flow first, then re-run same point"
+        },
+        "decision": "rollback"
+      },
+      "reference_checkpoint": "signoff-3.75ns-u0.65",
+      "accepted": false,
+      "violations": [
+        "UNMEASURED_METRICS_TOOL_OR_TIMEOUT"
+      ],
+      "metrics_moved": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "all_metrics": [
+        {
+          "metric": "setup_wns_ns",
+          "before": 1.66,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "hold_wns_ns",
+          "before": 0.01,
+          "after": null,
+          "delta": null,
+          "threshold": ">= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "drc_violations",
+          "before": 0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 0",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "total_power_mw",
+          "before": 6.79,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 10.185",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "chip_area_um2",
+          "before": 17777.0,
+          "after": null,
+          "delta": null,
+          "threshold": "<= 23110.1",
+          "violated": false,
+          "violation_code": null
+        },
+        {
+          "metric": "functional_pass",
+          "before": true,
+          "after": true,
+          "delta": null,
+          "threshold": "== True",
+          "violated": false,
+          "violation_code": null
+        }
+      ],
+      "unmeasured_metrics": [
+        "setup_wns_ns",
+        "hold_wns_ns",
+        "drc_violations",
+        "total_power_mw",
+        "chip_area_um2"
+      ],
+      "rollback": {
+        "triggered": true,
+        "executed": true,
+        "to_checkpoint": "signoff-3.75ns-u0.65",
+        "reason": "deterministic rollback triggered by UNMEASURED_METRICS_TOOL_OR_TIMEOUT; state restored to checkpoint 'signoff-3.75ns-u0.65' (candidate rejected regardless of any slack gain)"
+      },
+      "extra": {
+        "decision_reason": "no passing check available",
+        "check_source": null
+      }
+    }
+  ]
+}

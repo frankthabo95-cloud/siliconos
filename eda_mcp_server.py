@@ -552,14 +552,24 @@ report_checks -path_delay max
     # --------------------------------------- PPA+DRC governance
     def evaluate_candidate(self, candidate, checkpoint_label,
                            area_max_um2=None, power_max_mw=None,
-                           drc_max=0):
+                           drc_max=0, failure_log=None,
+                           parameter_changed=None, reference_state=None,
+                           run_id="governance"):
         """Deterministic multi-objective governance.
 
         A candidate that regresses DRC beyond drc_max or violates
         area/power bounds is rejected and state rolls back to the named
         checkpoint — WNS/TNS gains cannot blow PPA/DRC unchecked.
-        Returns dict with accepted flag + violations; never silent."""
+        Returns dict with accepted flag + violations; never silent.
+        When failure_log (failure_log.FailureRollbackLog) is supplied, the
+        decision is appended to the structured failure & rollback log:
+        parameter changed, exact metrics moved, rollback reason."""
         violations = []
+        setup_wns = candidate.setup_wns_ns
+        if setup_wns is None:
+            setup_wns = candidate.worst_negative_slack_ns
+        if setup_wns is not None and setup_wns < 0:
+            violations.append("SETUP_TIMING_VIOLATION")
         if candidate.drc_violations is not None and \
                 candidate.drc_violations > drc_max:
             violations.append("DRC_REGRESSION")
@@ -573,18 +583,47 @@ report_checks -path_delay max
             violations.append("FUNCTIONAL_REGRESSION")
         if candidate.hold_wns_ns is not None and candidate.hold_wns_ns < 0:
             violations.append("HOLD_VIOLATION")
+        cand_dict = candidate.model_dump()
+        if cand_dict.get("total_power_mw") is None:
+            cand_dict["total_power_mw"] = cand_dict.get("power_mw")
+        if cand_dict.get("setup_wns_ns") is None:
+            cand_dict["setup_wns_ns"] = cand_dict.get(
+                "worst_negative_slack_ns")
         if violations:
             rb = self.rollback_to_checkpoint(checkpoint_label)
-            return {"accepted": False, "violations": violations,
-                    "rolled_back": rb.get("ok", False),
-                    "checkpoint": checkpoint_label,
-                    "candidate": candidate.model_dump(),
-                    "state": self.state.model_dump()}
-        self.state = candidate
-        return {"accepted": True, "violations": [],
-                "checkpoint": checkpoint_label,
-                "candidate": candidate.model_dump(),
-                "state": self.state.model_dump()}
+            result = {"accepted": False, "violations": violations,
+                      "rolled_back": rb.get("ok", False),
+                      "checkpoint": checkpoint_label,
+                      "candidate": candidate.model_dump(),
+                      "state": self.state.model_dump()}
+        else:
+            self.state = candidate
+            result = {"accepted": True, "violations": [],
+                      "checkpoint": checkpoint_label,
+                      "candidate": candidate.model_dump(),
+                      "state": self.state.model_dump()}
+        if failure_log is not None:
+            ref = reference_state or {}
+            if not ref:  # reference = checkpoint state being protected
+                ckpt = CHECKPOINTS / (re.sub(r"[^A-Za-z0-9_-]", "_",
+                                             checkpoint_label) + ".json")
+                if ckpt.exists():
+                    ref = json.loads(ckpt.read_text()).get("state", {})
+            if ref.get("total_power_mw") is None:
+                ref = {**ref, "total_power_mw": ref.get("power_mw")}
+            if ref.get("setup_wns_ns") is None:
+                ref = {**ref, "setup_wns_ns":
+                       ref.get("worst_negative_slack_ns")}
+            rec = failure_log.record(
+                run_id=run_id, action="governance_evaluation",
+                parameter_changed=parameter_changed or {},
+                reference=ref, candidate=cand_dict,
+                checkpoint=checkpoint_label,
+                limits={"drc_max": drc_max, "area_max_um2": area_max_um2,
+                        "power_max_mw": power_max_mw},
+                rolled_back=result.get("rolled_back", False))
+            result["failure_log_record"] = rec
+        return result
 
     # ---------------------------------------------------- checkpoints
     def save_checkpoint(self, label, parent=None):
@@ -661,6 +700,12 @@ TOOL_DEFS = [
     ("gds_export", "Export routed DEF to final_layout.gds via KLayout."),
     ("diff_checkpoints", "Diff two checkpoints. Args: label, label_b."),
     ("state", "Current structured EDA state."),
+    ("classify_run", "Classify an executed run PASS/TIMING_FAIL/DRC_FAIL/"
+     "POWER_OR_AREA_REGRESS/TOOL_ERROR. Args: run (dict)."),
+    ("triage_report", "Triage+cluster+closed-loop+commercial summary from "
+     "stress_results.json (executed runs only)."),
+    ("closed_loop_proposal", "Deterministic adjustment proposal for a "
+     "failing run. Args: run (dict)."),
 ]
 
 
@@ -683,6 +728,21 @@ def call_tool(name, args=None):
                                         args.get("label_b", ""))
     if name == "state":
         return SESSION.get_state()
+    if name in ("classify_run", "triage_report", "closed_loop_proposal"):
+        import sweep_engine as sw
+        if name == "triage_report":
+            if not (ROOT / "stress_results.json").exists():
+                return {"ok": False,
+                        "error_codes": ["STRESS_RESULTS_MISSING"]}
+            return sw.build_all()
+        run = args.get("run") or {}
+        ref = sw.__dict__.get("REFERENCE")
+        from stress_suite import reference_state
+        tri = sw.triage_run(run, reference_state())
+        if name == "classify_run":
+            return {"classification": tri["classification"], "triage": tri}
+        return {"triage": tri,
+                "proposal": sw.propose_adjustment(run, tri)}
     return {"ok": False, "error_codes": ["UNKNOWN_TOOL"], "tool": name}
 
 
