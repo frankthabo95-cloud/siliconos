@@ -1,0 +1,27 @@
+# ASAP7 hook profile — schema-valid, PDK NOT bundled (predictive 7nm,
+# license-restricted distribution). Engine reports PDK_NOT_INSTALLED
+# with exact missing files; never fake-runs.
+name: picorv32_asap7
+design:
+  top: picorv32
+  rtl:
+    - designs/picorv32/picorv32.v
+  tb: designs/picorv32/tb_picorv32.v
+  clock_port: clk
+  pass_markers:
+    - "STORE addr=1024 data=12"
+  fail_markers:
+    - PROTOCOL_VIOLATION
+    - TIMEOUT
+pdk:
+  name: asap7
+constraints:
+  clock_period_ns: 1.0
+  utilization: 0.6
+budgets:
+  area_max_um2: 10000
+  power_max_mw: 100
+signoff:
+  corners: [typical, slow, fast]
+  lec: true
+  lvs: true

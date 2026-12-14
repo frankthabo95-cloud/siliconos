@@ -1,0 +1,28 @@
+# SiliconOS project profile 2 — AXI4-Stream UART on Nangate45.
+# RTL: alexforencich/verilog-uart (MIT, see designs/uart/ATTRIBUTION.md).
+name: uart_nangate45
+design:
+  top: uart
+  rtl:
+    - designs/uart/uart.v
+    - designs/uart/uart_rx.v
+    - designs/uart/uart_tx.v
+  tb: designs/uart/tb_uart.v
+  clock_port: clk
+  pass_markers:
+    - "TB_PASS uart"
+  fail_markers:
+    - TB_FAIL
+    - FRAME_ERROR
+pdk:
+  name: nangate45
+constraints:
+  clock_period_ns: 10.0
+  utilization: 0.5
+budgets:
+  area_max_um2: 5000
+  power_max_mw: 10
+signoff:
+  corners: [typical, slow, fast]
+  lec: true
+  lvs: true

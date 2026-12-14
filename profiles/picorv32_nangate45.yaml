@@ -1,0 +1,31 @@
+# SiliconOS project profile 1 — PicoRV32 on Nangate45 (installed PDK).
+name: picorv32_nangate45
+design:
+  top: picorv32
+  rtl:
+    - designs/picorv32/picorv32.v
+  tb: designs/picorv32/tb_picorv32.v
+  clock_port: clk
+  plusargs:
+    - +MEM=designs/picorv32/program.hex
+  pass_markers:
+    - "STORE addr=1024 data=12"
+    - "STORE addr=1028 data=13"
+  fail_markers:
+    - PROTOCOL_VIOLATION
+    - TIMEOUT
+pdk:
+  name: nangate45
+constraints:
+  clock_period_ns: 3.75
+  utilization: 0.65
+budgets:
+  area_max_um2: 30000
+  power_max_mw: 50
+signoff:
+  # Only typical liberty exists upstream for Nangate45; slow/fast are
+  # requested here to prove the classifier labels them UNAVAILABLE
+  # instead of faking multi-corner results.
+  corners: [typical, slow, fast]
+  lec: true
+  lvs: true

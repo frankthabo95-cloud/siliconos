@@ -1,0 +1,29 @@
+# Sky130 hook profile — schema-valid, PDK NOT bundled. The engine
+# validates this profile, then reports TOOL_ERROR / PDK_NOT_INSTALLED
+# with the exact missing files. Drop real Sky130 liberty/LEF files into
+# pdk/sky130/ (names in regression_engine.PDK_REGISTRY) to enable runs.
+name: uart_sky130
+design:
+  top: uart
+  rtl:
+    - designs/uart/uart.v
+    - designs/uart/uart_rx.v
+    - designs/uart/uart_tx.v
+  tb: designs/uart/tb_uart.v
+  clock_port: clk
+  pass_markers:
+    - "TB_PASS uart"
+  fail_markers:
+    - TB_FAIL
+pdk:
+  name: sky130
+constraints:
+  clock_period_ns: 20.0
+  utilization: 0.5
+budgets:
+  area_max_um2: 20000
+  power_max_mw: 10
+signoff:
+  corners: [typical, slow, fast]
+  lec: true
+  lvs: true
