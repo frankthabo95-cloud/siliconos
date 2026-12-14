@@ -1,8 +1,8 @@
 # SiliconOS — Autonomous Spec-to-GDS Engine
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OWNER/REPO/blob/main/silicon_mcp_benchmark.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frankthabo95-cloud/siliconos/blob/main/silicon_mcp_benchmark.ipynb)
 
-> ⚠️ Replace `OWNER/REPO` in the badge URL with your GitHub username/repo
+> ⚠️ Replace `frankthabo95-cloud/siliconos` in the badge URL with your GitHub username/repo
 > after publishing (see Publish below).
 
 ![Slack and DRC Convergence](slack_and_drc_convergence.png)
@@ -83,8 +83,7 @@ Unavailable tools always return explicit `UNAVAILABLE`/`FAIL` +
 
 ```bash
 gh auth login
-gh repo create OWNER/REPO --public --source=. --push
-# replace OWNER/REPO in the Colab badge above
+gh repo create frankthabo95-cloud/siliconos --public --source=. --push
 ```
 
 ## License
