@@ -149,6 +149,48 @@ python3 stress_suite.py --surrogate-only
 python3 sweep_engine.py                 # triage/cluster/closed-loop/summary
 ```
 
+## Multi-design regression engine, LEC & on-prem packaging
+
+Designs onboard via YAML/JSON **project profiles** (`profiles/`), not code
+edits. PDK hooks: Nangate45 (installed), Sky130 + ASAP7 (schema-validated
+hooks — PDK files not bundled, engine reports `TOOL_ERROR /
+PDK_NOT_INSTALLED` with exact missing files, never fake-runs).
+
+| profile | TB | cells | area µm² | LEC (PO) | setup WNS | hold WNS | DRC | power | signoff | wall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| picorv32_nangate45 (3.75ns, u0.65) | PASS | 9,183 | 16,402 | PASS 2063/2070 | +1.66ns | +0.01ns | 0 | 6.79mW | **PASS** | 457.8s |
+| uart_nangate45 (10ns, u0.5) | PASS | 455 | 775 | PASS 15/15 | +9.19ns | 0.00ns | 0 | 0.142mW | **PASS** | 50.4s |
+| uart_sky130 | PASS | — | — | NOT_RUN | — | — | — | — | TOOL_ERROR (PDK missing) | 0.05s |
+
+Profile 2 RTL: AXI4-Stream UART from alexforencich/verilog-uart (MIT,
+unmodified; `designs/uart/ATTRIBUTION.md`) with a self-checking loopback
+TB (0xA5/0x3C). Formal equivalence: Yosys `equiv_make + equiv_simple +
+equiv_induct`, RTL vs liberty-mapped netlist; criterion = every
+primary-output $equiv cell proven. PicoRV32: 7 internal same-name cells
+remain unproven (`mem_la_*`, `mem_do_rinst`, `count_cycle[0]`) — listed in
+`regression_results.json`, not hidden. UART hold WNS is exactly 0.00ns as
+reported by OpenROAD (2dp).
+
+Multi-corner honesty: OpenROAD-flow-scripts ships only the Nangate45
+**typical** liberty (checked 2026-12-14), so slow/fast corners report
+`UNAVAILABLE`; LVS reports `NOT_RUN` (no netgen/magic in toolchain).
+`SIGNOFF PASS` covers measured gates only and names unavailable ones.
+
+On-prem, zero Colab, RTL/PDK stay local:
+
+```bash
+siliconos run --config profiles/uart_nangate45.yaml   # or: python3 -m siliconos_cli ...
+siliconos validate --config profiles/uart_sky130.yaml
+siliconos roi        # regression_roi.{csv,json,md} from executed artifacts
+docker build -t siliconos .   # Dockerfile: micromamba OpenROAD/Yosys image
+docker run --rm -v "$PWD:/work" -w /work siliconos siliconos run --config profiles/uart_nangate45.yaml
+```
+
+Regression ROI (`regression_roi.md`): 11 executed runs (7 stress + 1
+signoff + 3 profiles), 11 failure-log records, 7 rollback saves, sweep
+wall-clock 4,924.7s vs unguided-to-first-PASS 622.7s (method stated in
+report; executed numbers only).
+
 ## Publish
 
 ```bash
@@ -158,4 +200,4 @@ gh repo create frankthabo95-cloud/siliconos --public --source=. --push
 
 ## License
 
-MIT. PicoRV32 © Clifford Wolf (ISC). Nangate45 via OpenROAD-flow-scripts.
+MIT. PicoRV32 © Clifford Wolf (ISC). UART © Alex Forencich (MIT). Nangate45 via OpenROAD-flow-scripts.

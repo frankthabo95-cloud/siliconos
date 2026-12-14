@@ -1,0 +1,15 @@
+metric,value
+stress_points_executed,7
+stress_pass,3
+stress_fail_or_error,4
+signoff_runs,1
+benchmark_iterations,2
+regression_profiles_run,"[""picorv32_nangate45"", ""uart_nangate45"", ""uart_sky130""]"
+regression_signoff_pass,"[""picorv32_nangate45"", ""uart_nangate45""]"
+failure_log_records,11
+rollback_saves,7
+failure_clusters,"[{""classification"": ""TOOL_ERROR"", ""failing_stage"": ""tool"", ""labels"": [""p300_u085"", ""p250_u085"", ""p375_u090""], ""likely_cause"": ""tool/flow failure before metrics were produced; see error_codes/log tail, not a design verdict"", ""worst_severity"": 0.0, ""priority"": 1, ""count"": 3}, {""classification"": ""TIMING_FAIL"", ""failing_stage"": ""place"", ""labels"": [""p200_u065""], ""likely_cause"": ""clock period below post-route critical-path delay (~2.06ns implied) at this utilization"", ""worst_severity"": 1.9149999999999991, ""priority"": 2, ""count"": 1}]"
+sweep_wall_clock_s,4924.7
+unguided_to_first_pass_s,622.7
+regression_wall_clock_s,508.23
+total_executed_runs,11

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siliconos"
+version = "0.4.0"
+description = "SiliconOS — multi-design, on-prem signoff-grade EDA regression engine (Yosys/OpenROAD, MCP state protocol)"
+requires-python = ">=3.9"
+dependencies = ["pyyaml", "pydantic", "numpy"]
+
+[project.scripts]
+siliconos = "siliconos_cli:main"
+
+[tool.setuptools]
+py-modules = [
+  "siliconos_cli", "regression_engine", "eda_mcp_server",
+  "silicon_orchestrator", "sweep_engine", "stress_suite",
+  "failure_log", "benchmark_agent", "physics_and_rootcause",
+  "make_charts",
+]

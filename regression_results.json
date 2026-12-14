@@ -1,0 +1,412 @@
+{
+  "note": "Real executed profile runs 2026-12-14/15 via siliconos_cli; slow/fast corners UNAVAILABLE (no upstream liberty), LVS NOT_RUN",
+  "profiles": {
+    "picorv32_nangate45": {
+      "profile": "picorv32_nangate45",
+      "top": "picorv32",
+      "pdk": {
+        "name": "nangate45",
+        "node": "45nm (FreePDK45/Nangate open cell library)",
+        "installed": true,
+        "missing_files": [
+          "/home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_slow.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_fast.lib"
+        ]
+      },
+      "constraints": {
+        "clock_period_ns": 3.75,
+        "utilization": 0.65
+      },
+      "functional": {
+        "status": "PASS",
+        "markers_found": [
+          "STORE addr=1024 data=12",
+          "STORE addr=1028 data=13"
+        ],
+        "runtime_s": 0.03,
+        "log_tail": "WARNING: /home/hatch/workspace/silicon-intelligence/designs/picorv32/tb_picorv32.v:53: $readmemh(designs/picorv32/program.hex): Not enough words in the file for the requested range [0:1023].\nFETCH pc=0 instr=00500093\nFETCH pc=4 instr=00700113\nFETCH pc=8 instr=002081b3\nFETCH pc=12 instr=40000213\nFETCH pc=16 instr=00322023\nFETCH pc=20 instr=00118193\nSTORE addr=1024 data=12\nFETCH pc=24 instr=00322223\nFETCH pc=28 instr=00100073\nSTORE addr=1028 data=13\nFETCH pc=32 instr=00100073\nTRAP cycles=45\n/home/hatch/workspace/silicon-intelligence/designs/picorv32/tb_picorv32.v:82: $finish called at 455000 (1ps)\n"
+      },
+      "synthesis": {
+        "profile": "picorv32_nangate45",
+        "top": "picorv32",
+        "pdk": "nangate45",
+        "stage": "synthesize",
+        "status": "PASS",
+        "error_codes": [],
+        "cell_count": 9183,
+        "chip_area_um2": 16402.092,
+        "warnings": 72,
+        "errors": 0,
+        "netlist": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/picorv32_netlist.v",
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/yosys_synth.log",
+        "runtime_s": 7.55,
+        "clock_period_ns": 3.75
+      },
+      "lec": {
+        "profile": "picorv32_nangate45",
+        "top": "picorv32",
+        "stage": "lec",
+        "method": "yosys equiv_make + equiv_simple -seq 10 + equiv_induct -seq 5",
+        "gold": "input RTL",
+        "gate": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/picorv32_netlist.v",
+        "status": "PASS",
+        "equiv_cells_total": 2070,
+        "equiv_proven": 2063,
+        "equiv_unproven": 7,
+        "unproven_primary_outputs": [],
+        "unproven_internal": [],
+        "primary_outputs_checked": [
+          "eoi",
+          "mem_addr",
+          "mem_axi_araddr",
+          "mem_axi_arprot",
+          "mem_axi_arvalid",
+          "mem_axi_awaddr",
+          "mem_axi_awprot",
+          "mem_axi_awvalid",
+          "mem_axi_bready",
+          "mem_axi_rready",
+          "mem_axi_wdata",
+          "mem_axi_wstrb",
+          "mem_axi_wvalid",
+          "mem_instr",
+          "mem_la_addr",
+          "mem_la_read",
+          "mem_la_wdata",
+          "mem_la_write",
+          "mem_la_wstrb",
+          "mem_rdata",
+          "mem_ready",
+          "mem_valid",
+          "mem_wdata",
+          "mem_wstrb",
+          "pcpi_insn",
+          "pcpi_rd",
+          "pcpi_ready",
+          "pcpi_rs1",
+          "pcpi_rs2",
+          "pcpi_valid",
+          "pcpi_wait",
+          "pcpi_wr",
+          "rdata1",
+          "rdata2",
+          "rvfi_csr_mcycle_rdata",
+          "rvfi_csr_mcycle_rmask",
+          "rvfi_csr_mcycle_wdata",
+          "rvfi_csr_mcycle_wmask",
+          "rvfi_csr_minstret_rdata",
+          "rvfi_csr_minstret_rmask",
+          "rvfi_csr_minstret_wdata",
+          "rvfi_csr_minstret_wmask",
+          "rvfi_halt",
+          "rvfi_insn",
+          "rvfi_intr",
+          "rvfi_ixl",
+          "rvfi_mem_addr",
+          "rvfi_mem_rdata",
+          "rvfi_mem_rmask",
+          "rvfi_mem_wdata",
+          "rvfi_mem_wmask",
+          "rvfi_mode",
+          "rvfi_order",
+          "rvfi_pc_rdata",
+          "rvfi_pc_wdata",
+          "rvfi_rd_addr",
+          "rvfi_rd_wdata",
+          "rvfi_rs1_addr",
+          "rvfi_rs1_rdata",
+          "rvfi_rs2_addr",
+          "rvfi_rs2_rdata",
+          "rvfi_trap",
+          "rvfi_valid",
+          "trace_data",
+          "trace_valid",
+          "trap",
+          "wbm_adr_o",
+          "wbm_cyc_o",
+          "wbm_dat_o",
+          "wbm_sel_o",
+          "wbm_stb_o",
+          "wbm_we_o"
+        ],
+        "criterion": "all primary-output $equiv cells proven",
+        "runtime_s": 10.54,
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/lec.log",
+        "returncode": 0
+      },
+      "physical": {
+        "profile": "picorv32_nangate45",
+        "top": "picorv32",
+        "stage": "physical",
+        "clock_period_ns": 3.75,
+        "utilization": 0.65,
+        "status": "PASS",
+        "error_codes": [],
+        "routed": true,
+        "routed_def": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/picorv32_routed.def",
+        "drc_violations": 0,
+        "corners": {
+          "typical": {
+            "status": "MEASURED",
+            "setup_wns_ns": 1.66,
+            "hold_wns_ns": 0.01
+          },
+          "slow": {
+            "status": "UNAVAILABLE",
+            "reason": "liberty not installed: /home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_slow.lib"
+          },
+          "fast": {
+            "status": "UNAVAILABLE",
+            "reason": "liberty not installed: /home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_fast.lib"
+          }
+        },
+        "setup_wns_ns": 1.66,
+        "hold_wns_ns": 0.01,
+        "chip_area_um2": 17777.0,
+        "total_power_mw": 6.79,
+        "runtime_s": 439.65,
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45/openroad_flow.log"
+      },
+      "signoff": {
+        "signoff_pass": true,
+        "gates": {
+          "profile_valid": true,
+          "synthesis": true,
+          "functional_tb": true,
+          "lec_primary_outputs": true,
+          "setup_typical": true,
+          "hold_typical": true,
+          "routed": true,
+          "drc_eq_0": true,
+          "lvs": null,
+          "area_budget": true,
+          "power_budget": true
+        },
+        "unavailable_gates": [
+          "corner_slow:UNAVAILABLE",
+          "corner_fast:UNAVAILABLE",
+          "lvs:NOT_RUN(no netgen/magic in toolchain)"
+        ],
+        "budgets": {
+          "area_max_um2": 30000,
+          "power_max_mw": 50
+        },
+        "note": "SIGNOFF PASS covers measured gates only; unavailable gates listed explicitly"
+      },
+      "wall_clock_s": 457.82,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/regression/picorv32_nangate45"
+    },
+    "uart_nangate45": {
+      "profile": "uart_nangate45",
+      "top": "uart",
+      "pdk": {
+        "name": "nangate45",
+        "node": "45nm (FreePDK45/Nangate open cell library)",
+        "installed": true,
+        "missing_files": [
+          "/home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_slow.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_fast.lib"
+        ]
+      },
+      "constraints": {
+        "clock_period_ns": 10.0,
+        "utilization": 0.5
+      },
+      "functional": {
+        "status": "PASS",
+        "markers_found": [
+          "TB_PASS uart"
+        ],
+        "runtime_s": 0.01,
+        "log_tail": "RX byte=a5 expect=a5\nRX byte=3c expect=3c\nTB_PASS uart loopback 2 bytes\n/home/hatch/workspace/silicon-intelligence/designs/uart/tb_uart.v:65: $finish called at 1785000 (1ps)\n"
+      },
+      "synthesis": {
+        "profile": "uart_nangate45",
+        "top": "uart",
+        "pdk": "nangate45",
+        "stage": "synthesize",
+        "status": "PASS",
+        "error_codes": [],
+        "cell_count": 455,
+        "chip_area_um2": 775.39,
+        "warnings": 72,
+        "errors": 0,
+        "netlist": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/uart_netlist.v",
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/yosys_synth.log",
+        "runtime_s": 1.3,
+        "clock_period_ns": 10.0
+      },
+      "lec": {
+        "profile": "uart_nangate45",
+        "top": "uart",
+        "stage": "lec",
+        "method": "yosys equiv_make + equiv_simple -seq 10 + equiv_induct -seq 5",
+        "gold": "input RTL",
+        "gate": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/uart_netlist.v",
+        "status": "PASS",
+        "equiv_cells_total": 15,
+        "equiv_proven": 15,
+        "equiv_unproven": 0,
+        "unproven_primary_outputs": [],
+        "unproven_internal": [],
+        "primary_outputs_checked": [
+          "busy",
+          "frame_error",
+          "m_axis_tdata",
+          "m_axis_tvalid",
+          "overrun_error",
+          "rx_busy",
+          "rx_frame_error",
+          "rx_overrun_error",
+          "s_axis_tready",
+          "tx_busy",
+          "txd"
+        ],
+        "criterion": "all primary-output $equiv cells proven",
+        "runtime_s": 0.75,
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/lec.log",
+        "returncode": 0
+      },
+      "physical": {
+        "profile": "uart_nangate45",
+        "top": "uart",
+        "stage": "physical",
+        "clock_period_ns": 10.0,
+        "utilization": 0.5,
+        "status": "PASS",
+        "error_codes": [],
+        "routed": true,
+        "routed_def": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/uart_routed.def",
+        "drc_violations": 0,
+        "corners": {
+          "typical": {
+            "status": "MEASURED",
+            "setup_wns_ns": 9.19,
+            "hold_wns_ns": 0.0
+          },
+          "slow": {
+            "status": "UNAVAILABLE",
+            "reason": "liberty not installed: /home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_slow.lib"
+          },
+          "fast": {
+            "status": "UNAVAILABLE",
+            "reason": "liberty not installed: /home/hatch/workspace/silicon-intelligence/pdk/nangate45/NangateOpenCellLibrary_fast.lib"
+          }
+        },
+        "setup_wns_ns": 9.19,
+        "hold_wns_ns": 0.0,
+        "chip_area_um2": 887.0,
+        "total_power_mw": 0.14200000000000002,
+        "runtime_s": 48.29,
+        "log": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45/openroad_flow.log"
+      },
+      "signoff": {
+        "signoff_pass": true,
+        "gates": {
+          "profile_valid": true,
+          "synthesis": true,
+          "functional_tb": true,
+          "lec_primary_outputs": true,
+          "setup_typical": true,
+          "hold_typical": true,
+          "routed": true,
+          "drc_eq_0": true,
+          "lvs": null,
+          "area_budget": true,
+          "power_budget": true
+        },
+        "unavailable_gates": [
+          "corner_slow:UNAVAILABLE",
+          "corner_fast:UNAVAILABLE",
+          "lvs:NOT_RUN(no netgen/magic in toolchain)"
+        ],
+        "budgets": {
+          "area_max_um2": 5000,
+          "power_max_mw": 10
+        },
+        "note": "SIGNOFF PASS covers measured gates only; unavailable gates listed explicitly"
+      },
+      "wall_clock_s": 50.36,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_nangate45"
+    },
+    "uart_sky130": {
+      "profile": "uart_sky130",
+      "top": "uart",
+      "pdk": {
+        "name": "sky130",
+        "node": "130nm (SkyWater SKY130, hook only \u2014 PDK not bundled)",
+        "installed": false,
+        "missing_files": [
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__ss_100C_1v60.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__ff_n40C_1v95.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd.tlef",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd.lef"
+        ]
+      },
+      "constraints": {
+        "clock_period_ns": 20.0,
+        "utilization": 0.5
+      },
+      "functional": {
+        "status": "PASS",
+        "markers_found": [
+          "TB_PASS uart"
+        ],
+        "runtime_s": 0.01,
+        "log_tail": "RX byte=a5 expect=a5\nRX byte=3c expect=3c\nTB_PASS uart loopback 2 bytes\n/home/hatch/workspace/silicon-intelligence/designs/uart/tb_uart.v:65: $finish called at 1785000 (1ps)\n"
+      },
+      "synthesis": {
+        "profile": "uart_sky130",
+        "top": "uart",
+        "pdk": "sky130",
+        "stage": "synthesize",
+        "status": "TOOL_ERROR",
+        "error_codes": [
+          "PDK_NOT_INSTALLED"
+        ],
+        "missing_files": [
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__ss_100C_1v60.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd__ff_n40C_1v95.lib",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd.tlef",
+          "/home/hatch/workspace/silicon-intelligence/pdk/sky130/sky130_fd_sc_hd.lef"
+        ],
+        "note": "PDK hook validated; files not installed, run not attempted (never fake-run)"
+      },
+      "lec": {
+        "status": "NOT_RUN",
+        "reason": "synthesis did not pass"
+      },
+      "physical": {
+        "status": "NOT_RUN",
+        "corners": {},
+        "reason": "synthesis did not pass"
+      },
+      "signoff": {
+        "signoff_pass": false,
+        "gates": {
+          "profile_valid": true,
+          "synthesis": false,
+          "functional_tb": true,
+          "lec_primary_outputs": false,
+          "routed": false,
+          "drc_eq_0": false,
+          "lvs": null,
+          "area_budget": false,
+          "power_budget": false
+        },
+        "unavailable_gates": [
+          "lvs:NOT_RUN(no netgen/magic in toolchain)"
+        ],
+        "budgets": {
+          "area_max_um2": 20000,
+          "power_max_mw": 10
+        },
+        "note": "SIGNOFF PASS covers measured gates only; unavailable gates listed explicitly"
+      },
+      "wall_clock_s": 0.05,
+      "workdir": "/home/hatch/workspace/silicon-intelligence/workspace/regression/uart_sky130"
+    }
+  }
+}
