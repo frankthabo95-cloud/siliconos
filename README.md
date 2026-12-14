@@ -2,8 +2,6 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frankthabo95-cloud/siliconos/blob/main/silicon_mcp_benchmark.ipynb)
 
-> ⚠️ Replace `frankthabo95-cloud/siliconos` in the badge URL with your GitHub username/repo
-> after publishing (see Publish below).
 
 ![Slack and DRC Convergence](slack_and_drc_convergence.png)
 ![Token and Runtime Reduction](token_and_runtime_reduction.png)
