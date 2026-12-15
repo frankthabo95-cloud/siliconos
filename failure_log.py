@@ -150,3 +150,88 @@ class FailureRollbackLog:
         self.summary_path.write_text(json.dumps(summary, indent=2,
                                                 default=str))
         return summary
+
+
+def record_mutation(log, *, design, mutant, candidate_metrics=None,
+                    lec_pass=None, checkpoint="unmutated-rtl"):
+    """Governance record for one mutated candidate.
+
+    A mutant is never merged: KILLED (TB caught logic change), INVALID
+    (compile fail), LEC failure, or measured timing/DRC violation all
+    trigger deterministic rollback to the unmutated RTL. SURVIVED means
+    the TB did not observe the change — a coverage gap, flagged and
+    discarded, not accepted. Timing/DRC are only judged when actually
+    measured (candidate_metrics); per-mutant P&R is not run by default
+    and stays unmeasured, never faked."""
+    m = candidate_metrics or {}
+    status = mutant.get("status")
+    violations = []
+    if status == "KILLED":
+        violations.append("FUNCTIONAL_REGRESSION_MUTANT_KILLED")
+    if status == "INVALID":
+        violations.append("MUTANT_INVALID_COMPILE_FAIL")
+    if lec_pass is False:
+        violations.append("LEC_EQUIVALENCE_FAIL")
+    if m.get("setup_wns_ns") is not None and m["setup_wns_ns"] < 0:
+        violations.append("SETUP_TIMING_VIOLATION")
+    if m.get("hold_wns_ns") is not None and m["hold_wns_ns"] < 0:
+        violations.append("HOLD_VIOLATION")
+    if m.get("drc_violations") is not None and m["drc_violations"] > 0:
+        violations.append("DRC_REGRESSION")
+    diff = {"file": mutant.get("file"), "line": mutant.get("line"),
+            "column": mutant.get("column"),
+            "category": mutant.get("category"),
+            "original": mutant.get("original"),
+            "replacement": mutant.get("replacement"),
+            "source_line": mutant.get("source_line"),
+            "status": status, "detail": mutant.get("detail")}
+    rec = {
+        "timestamp_utc": _now(), "run_id": mutant.get("id"),
+        "action": f"mutation candidate on {design}",
+        "parameter_changed": diff,
+        "reference_checkpoint": checkpoint,
+        "accepted": False,
+        "violations": violations,
+        "coverage_gap": status == "SURVIVED",
+        "lec_pass": lec_pass,
+        "candidate_metrics": m or None,
+        "unmeasured_metrics": [k for k in
+                               ("setup_wns_ns", "hold_wns_ns",
+                                "drc_violations") if m.get(k) is None],
+        "rollback": {
+            "triggered": bool(violations) or status == "SURVIVED",
+            "executed": True, "to_checkpoint": checkpoint,
+            "reason": ("deterministic rollback: " + ", ".join(violations)
+                       if violations else
+                       "surviving mutant = TB coverage gap; candidate "
+                       "discarded, unmutated RTL retained")},
+    }
+    log.path.parent.mkdir(parents=True, exist_ok=True)
+    with log.path.open("a") as f:
+        f.write(json.dumps(rec, default=str) + "\n")
+    log.write_summary()
+    return rec
+
+
+def write_mutation_audit_md(log, md_path, results):
+    recs = log.records()
+    lines = ["# SiliconOS mutation rollback audit", "",
+             f"Mutants recorded: {len(recs)}; rollback executed: "
+             f"{sum(1 for r in recs if r['rollback']['executed'])}; "
+             f"coverage gaps (survived): "
+             f"{sum(1 for r in recs if r.get('coverage_gap'))}; "
+             f"accepted mutants: 0 (mutants are never merged).", "",
+             "| mutant | design/file:line | diff | status | violations | rollback |",
+             "|---|---|---|---|---|---|"]
+    for r in recs:
+        d = r["parameter_changed"]
+        lines.append(
+            f"| {r['run_id']} | {d['file']}:{d['line']} | "
+            f"`{d['original']}` -> `{d['replacement']}` ({d['category']}) | "
+            f"{d['status']} | {', '.join(r['violations']) or '-'} | "
+            f"{r['rollback']['to_checkpoint']} |")
+    lines += ["", "Per-mutant timing/DRC: unmeasured (no per-mutant "
+              "P&R run); judged only when candidate_metrics supplied. "
+              "LEC judged only when lec_pass supplied."]
+    pathlib.Path(md_path).write_text("\n".join(lines) + "\n")
+    return md_path

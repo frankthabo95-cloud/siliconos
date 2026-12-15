@@ -207,3 +207,20 @@ MIT. PicoRV32 © Clifford Wolf (ISC). UART © Alex Forencich (MIT). Nangate45 vi
 - Mutation testing: 225 real single-site mutants (PicoRV32/UART/MAC, iverilog + TBs, 37.8s), score **0.350** (78 killed / 145 survived / 2 invalid). Survivors = TB coverage gaps, listed with file/line/operator in `mutation_results.json`.
 - Post-route surrogate trained only on 6 real executed OpenROAD points: LOO MAE **0.251ns** (vs STA-lite domain-shift 0.52–1.14ns). `surrogate_postroute.json`.
 - Colab Run-all clean 2026-12-15, SIGNOFF PASS PicoRV32 + UART. Tests 68 pass, 1 skipped.
+
+Run V7 modules headless (needs iverilog on PATH or in `.tools/eda-env/bin`):
+
+```bash
+python3 mutation_engine.py --designs uart,mac_accel  # + mutation_audit.md rollback log
+python3 mutation_engine.py                           # full, incl. PicoRV32 (cap 120)
+python3 postroute_surrogate.py                       # -> surrogate_postroute.json
+```
+
+Surrogate MAE, apples-to-apples (WNS, ns): the STA-lite surrogate's
+in-domain MAE at n=30 was 0.015, but scored against real OpenROAD
+post-route WNS its error was 0.519 (n=7) / 0.721 (n=15) / 1.141 (n=30) —
+domain shift grew with training size. The V7 post-route surrogate
+(trained only on 6 real post-route points, LOO) MAE is 0.251 overall
+and 0.112 on the 4 PicoRV32 stress points. That is a domain-shift
+reduction vs 0.52-1.14, NOT an improvement over the 0.015 in-domain
+number, which measured a different (easier) target.

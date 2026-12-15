@@ -434,6 +434,8 @@ def main(argv=None):
     ap.add_argument("--colab-subset", action="store_true",
                     help="smaller labelled subset for free-Colab runtime")
     ap.add_argument("--out", default=str(ROOT / "mutation_results.json"))
+    ap.add_argument("--no-audit", action="store_true",
+                    help="skip mutation rollback audit log")
     args = ap.parse_args(argv)
     caps = {}
     if args.colab_subset:
@@ -447,6 +449,18 @@ def main(argv=None):
                       subset_label="colab-subset" if args.colab_subset
                       else None)
     pathlib.Path(args.out).write_text(json.dumps(results, indent=1))
+    if not args.no_audit:
+        from failure_log import (FailureRollbackLog, record_mutation,
+                                 write_mutation_audit_md)
+        out_dir = pathlib.Path(args.out).resolve().parent
+        log = FailureRollbackLog(out_dir / "mutation_rollback_log.jsonl",
+                                 out_dir / "mutation_rollback_log.json")
+        for design, r in results["designs"].items():
+            for mutant in r.get("mutants", []):
+                record_mutation(log, design=design, mutant=mutant)
+        write_mutation_audit_md(log, out_dir / "mutation_audit.md", results)
+        print(f"mutation audit: {len(log.records())} records -> "
+              f"{out_dir / 'mutation_audit.md'}")
     print(json.dumps(results["totals"], indent=1),
           f"runtime {results['runtime_s']}s -> {args.out}")
     return 0
