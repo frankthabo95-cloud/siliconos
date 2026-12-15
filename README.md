@@ -201,3 +201,9 @@ gh repo create frankthabo95-cloud/siliconos --public --source=. --push
 ## License
 
 MIT. PicoRV32 © Clifford Wolf (ISC). UART © Alex Forencich (MIT). Nangate45 via OpenROAD-flow-scripts.
+
+## V7 — Mutation verification + post-route surrogate (2026-12-15)
+
+- Mutation testing: 225 real single-site mutants (PicoRV32/UART/MAC, iverilog + TBs, 37.8s), score **0.350** (78 killed / 145 survived / 2 invalid). Survivors = TB coverage gaps, listed with file/line/operator in `mutation_results.json`.
+- Post-route surrogate trained only on 6 real executed OpenROAD points: LOO MAE **0.251ns** (vs STA-lite domain-shift 0.52–1.14ns). `surrogate_postroute.json`.
+- Colab Run-all clean 2026-12-15, SIGNOFF PASS PicoRV32 + UART. Tests 68 pass, 1 skipped.

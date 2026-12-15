@@ -1,0 +1,445 @@
+{
+ "version": "V7",
+ "method": "ridge regression, leave-one-out CV, trained ONLY on real executed OpenROAD post-route points from repo result JSONs; no synthetic samples",
+ "n_points": 6,
+ "designs": [
+  "picorv32",
+  "uart"
+ ],
+ "points": [
+  {
+   "design": "picorv32",
+   "clock_period_ns": 2.0,
+   "utilization": 0.65,
+   "setup_wns_ns": -0.06,
+   "total_power_mw": 12.1,
+   "cell_count": 9183,
+   "synth_area_um2": 16402.092,
+   "chip_area_um2": 17777.0,
+   "sources": [
+    "stress_results.json:p200_u065"
+   ],
+   "label": "picorv32_p2.0ns_u0.65",
+   "implied_critical_path_ns": 2.06
+  },
+  {
+   "design": "picorv32",
+   "clock_period_ns": 2.5,
+   "utilization": 0.65,
+   "setup_wns_ns": 0.44,
+   "total_power_mw": 9.74,
+   "cell_count": 9183,
+   "synth_area_um2": 16402.092,
+   "chip_area_um2": 17777.0,
+   "sources": [
+    "stress_results.json:p250_u065"
+   ],
+   "label": "picorv32_p2.5ns_u0.65",
+   "implied_critical_path_ns": 2.06
+  },
+  {
+   "design": "picorv32",
+   "clock_period_ns": 3.0,
+   "utilization": 0.65,
+   "setup_wns_ns": 0.94,
+   "total_power_mw": 8.18,
+   "cell_count": 9183,
+   "synth_area_um2": 16402.092,
+   "chip_area_um2": 17777.0,
+   "sources": [
+    "stress_results.json:p300_u065"
+   ],
+   "label": "picorv32_p3.0ns_u0.65",
+   "implied_critical_path_ns": 2.06
+  },
+  {
+   "design": "picorv32",
+   "clock_period_ns": 3.0,
+   "utilization": 0.75,
+   "setup_wns_ns": 0.95,
+   "total_power_mw": 8.200000000000001,
+   "cell_count": 9183,
+   "synth_area_um2": 16402.092,
+   "chip_area_um2": 17813.0,
+   "sources": [
+    "stress_results.json:p300_u075"
+   ],
+   "label": "picorv32_p3.0ns_u0.75",
+   "implied_critical_path_ns": 2.05
+  },
+  {
+   "design": "picorv32",
+   "clock_period_ns": 3.75,
+   "utilization": 0.65,
+   "setup_wns_ns": 1.66,
+   "total_power_mw": 6.79,
+   "cell_count": 9183,
+   "synth_area_um2": 16402.092,
+   "chip_area_um2": 17777.0,
+   "sources": [
+    "regression_results.json:picorv32_nangate45",
+    "stress_results.json:reference",
+    "signoff_results.json:gate2.timing"
+   ],
+   "label": "picorv32_p3.75ns_u0.65",
+   "implied_critical_path_ns": 2.09
+  },
+  {
+   "design": "uart",
+   "clock_period_ns": 10.0,
+   "utilization": 0.5,
+   "setup_wns_ns": 9.19,
+   "total_power_mw": 0.14200000000000002,
+   "cell_count": 455,
+   "synth_area_um2": 775.39,
+   "chip_area_um2": 887.0,
+   "sources": [
+    "regression_results.json:uart_nangate45"
+   ],
+   "label": "uart_p10.0ns_u0.5",
+   "implied_critical_path_ns": 0.81
+  }
+ ],
+ "models": {
+  "wns_critpath": {
+   "features": [
+    "utilization",
+    "log10(cell_count)"
+   ],
+   "lambda": 0.1,
+   "loo": {
+    "mae": 0.2511,
+    "rmse": 0.4506,
+    "max_abs_err": 1.0154,
+    "r2": 0.0711
+   },
+   "loo_predictions": [
+    {
+     "label": "picorv32_p2.0ns_u0.65",
+     "actual": 2.06,
+     "predicted": 2.0546,
+     "abs_err": 0.0054
+    },
+    {
+     "label": "picorv32_p2.5ns_u0.65",
+     "actual": 2.06,
+     "predicted": 2.0546,
+     "abs_err": 0.0054
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.65",
+     "actual": 2.06,
+     "predicted": 2.0546,
+     "abs_err": 0.0054
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.75",
+     "actual": 2.05,
+     "predicted": 2.48,
+     "abs_err": 0.43
+    },
+    {
+     "label": "picorv32_p3.75ns_u0.65",
+     "actual": 2.09,
+     "predicted": 2.0451,
+     "abs_err": 0.0449
+    },
+    {
+     "label": "uart_p10.0ns_u0.5",
+     "actual": 0.81,
+     "predicted": 1.8254,
+     "abs_err": 1.0154
+    }
+   ],
+   "full_fit": {
+    "feature_mean": [
+     0.641667,
+     3.745489
+    ],
+    "feature_std": [
+     0.073125,
+     0.486335
+    ],
+    "y_mean": 1.855,
+    "weights_standardised": [
+     0.012384,
+     0.449123
+    ]
+   },
+   "loo_wns_ns": {
+    "mae": 0.2511,
+    "rmse": 0.4506,
+    "max_abs_err": 1.0154,
+    "r2": 0.9799
+   },
+   "loo_wns_stress4_subset": {
+    "n": 4,
+    "mae": 0.1116,
+    "rmse": 0.2151,
+    "max_abs_err": 0.43,
+    "r2": 0.7338
+   }
+  },
+  "wns_direct": {
+   "features": [
+    "clock_period_ns",
+    "utilization",
+    "log10(cell_count)"
+   ],
+   "lambda": 0.1,
+   "loo": {
+    "mae": 0.4991,
+    "rmse": 0.6619,
+    "max_abs_err": 1.1367,
+    "r2": 0.9566
+   },
+   "loo_predictions": [
+    {
+     "label": "picorv32_p2.0ns_u0.65",
+     "actual": -0.06,
+     "predicted": 0.2923,
+     "abs_err": 0.3523
+    },
+    {
+     "label": "picorv32_p2.5ns_u0.65",
+     "actual": 0.44,
+     "predicted": 0.5601,
+     "abs_err": 0.1201
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.65",
+     "actual": 0.94,
+     "predicted": 0.9105,
+     "abs_err": 0.0295
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.75",
+     "actual": 0.95,
+     "predicted": -0.1867,
+     "abs_err": 1.1367
+    },
+    {
+     "label": "picorv32_p3.75ns_u0.65",
+     "actual": 1.66,
+     "predicted": 1.355,
+     "abs_err": 0.305
+    },
+    {
+     "label": "uart_p10.0ns_u0.5",
+     "actual": 9.19,
+     "predicted": 8.1392,
+     "abs_err": 1.0508
+    }
+   ],
+   "full_fit": {
+    "feature_mean": [
+     4.041667,
+     0.641667,
+     3.745489
+    ],
+    "feature_std": [
+     2.717293,
+     0.073125,
+     0.486335
+    ],
+    "y_mean": 2.186667,
+    "weights_standardised": [
+     2.161396,
+     -0.015073,
+     -0.983022
+    ]
+   },
+   "loo_wns_ns": {
+    "mae": 0.4991,
+    "rmse": 0.6619,
+    "max_abs_err": 1.1367,
+    "r2": 0.9566
+   },
+   "loo_wns_stress4_subset": {
+    "n": 4,
+    "mae": 0.4097,
+    "rmse": 0.5982,
+    "max_abs_err": 1.1367,
+    "r2": -1.0595
+   }
+  },
+  "wns_period_only": {
+   "features": [
+    "clock_period_ns"
+   ],
+   "lambda": 0.1,
+   "loo": {
+    "mae": 0.3345,
+    "rmse": 0.6227,
+    "max_abs_err": 1.4993,
+    "r2": 0.9615
+   },
+   "loo_predictions": [
+    {
+     "label": "picorv32_p2.0ns_u0.65",
+     "actual": -0.06,
+     "predicted": -0.1904,
+     "abs_err": 0.1304
+    },
+    {
+     "label": "picorv32_p2.5ns_u0.65",
+     "actual": 0.44,
+     "predicted": 0.413,
+     "abs_err": 0.027
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.65",
+     "actual": 0.94,
+     "predicted": 1.0056,
+     "abs_err": 0.0656
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.75",
+     "actual": 0.95,
+     "predicted": 1.0032,
+     "abs_err": 0.0532
+    },
+    {
+     "label": "picorv32_p3.75ns_u0.65",
+     "actual": 1.66,
+     "predicted": 1.8917,
+     "abs_err": 0.2317
+    },
+    {
+     "label": "uart_p10.0ns_u0.5",
+     "actual": 9.19,
+     "predicted": 7.6907,
+     "abs_err": 1.4993
+    }
+   ],
+   "full_fit": {
+    "feature_mean": [
+     4.041667
+    ],
+    "feature_std": [
+     2.717293
+    ],
+    "y_mean": 2.186667,
+    "weights_standardised": [
+     3.12198
+    ]
+   },
+   "loo_wns_ns": {
+    "mae": 0.3345,
+    "rmse": 0.6227,
+    "max_abs_err": 1.4993,
+    "r2": 0.9615
+   },
+   "loo_wns_stress4_subset": {
+    "n": 4,
+    "mae": 0.069,
+    "rmse": 0.0788,
+    "max_abs_err": 0.1304,
+    "r2": 0.9642
+   }
+  },
+  "power_log": {
+   "features": [
+    "clock_period_ns",
+    "log10(cell_count)"
+   ],
+   "lambda": 0.1,
+   "loo": {
+    "mae": 0.0832,
+    "rmse": 0.1712,
+    "max_abs_err": 0.4165,
+    "r2": 0.9353
+   },
+   "loo_predictions": [
+    {
+     "label": "picorv32_p2.0ns_u0.65",
+     "actual": 1.0828,
+     "predicted": 1.0399,
+     "abs_err": 0.0429
+    },
+    {
+     "label": "picorv32_p2.5ns_u0.65",
+     "actual": 0.9886,
+     "predicted": 0.9906,
+     "abs_err": 0.002
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.65",
+     "actual": 0.9128,
+     "predicted": 0.9262,
+     "abs_err": 0.0134
+    },
+    {
+     "label": "picorv32_p3.0ns_u0.75",
+     "actual": 0.9138,
+     "predicted": 0.9259,
+     "abs_err": 0.0121
+    },
+    {
+     "label": "picorv32_p3.75ns_u0.65",
+     "actual": 0.8319,
+     "predicted": 0.8199,
+     "abs_err": 0.012
+    },
+    {
+     "label": "uart_p10.0ns_u0.5",
+     "actual": -0.8477,
+     "predicted": -0.4312,
+     "abs_err": 0.4165
+    }
+   ],
+   "full_fit": {
+    "feature_mean": [
+     4.041667,
+     3.745489
+    ],
+    "feature_std": [
+     2.717293,
+     0.486335
+    ],
+    "y_mean": 0.647012,
+    "weights_standardised": [
+     -0.362879,
+     0.307488
+    ]
+   },
+   "loo_power_mw": {
+    "mae": 0.3473,
+    "rmse": 0.5002,
+    "max_abs_err": 1.1372,
+    "r2": 0.9816
+   }
+  }
+ },
+ "baseline_loo_mean_wns": {
+  "mae": 2.8013,
+  "rmse": 3.8107,
+  "max_abs_err": 8.404,
+  "r2": -0.44
+ },
+ "previous_sta_lite_surrogate": {
+  "source": "surrogate_experiment.json (STA-lite-trained)",
+  "domain_shift_vs_post_route": {
+   "7": {
+    "mae_ns": 0.5189,
+    "r2": -0.5502
+   },
+   "15": {
+    "mae_ns": 0.7205,
+    "r2": -1.9874
+   },
+   "30": {
+    "mae_ns": 1.1405,
+    "r2": -6.4855
+   }
+  },
+  "note": "Trained on synthesis STA-lite WNS, scored on the 4 measured stress points; error grew with n."
+ },
+ "honest_limits": [
+  "n=6 post-route points, 2 designs: LOO interpolates within known designs (cell count identifies the design); it does not measure generalisation to a new design.",
+  "Leave-one-design-out is not estimable with two designs and was not faked.",
+  "R2 at this n is unstable; MAE is the headline metric.",
+  "Utilisation effect is identified by a single u0.75 point (+0.01ns vs u0.65 at 3.0ns); treat its weight as noise.",
+  "Power LOO is dominated by the single UART point: leaving it out, the model has never seen a small design."
+ ]
+}
